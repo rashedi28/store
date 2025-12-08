@@ -4,4 +4,5 @@ class BackendEndpoints {
   static const isUserExist = 'users';
   static const getProducts = 'products';
   static const addOrder = 'orders';
+  static const getOrders = 'orders';
 }

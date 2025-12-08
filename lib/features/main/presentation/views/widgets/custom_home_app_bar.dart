@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import '../../../../../core/helper_functions/get_user.dart';
 import '../../../../../core/utils/app_images.dart';
 import '../../../../../core/utils/app_text_styles.dart';
-import '../../../../../core/widgets/notification_widget.dart';
+import '../../../../../core/widgets/theme_widget.dart';
 
 class CustomHomeAppBar extends StatelessWidget {
   const CustomHomeAppBar({super.key});
@@ -10,6 +10,7 @@ class CustomHomeAppBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListTile(
+      contentPadding: EdgeInsets.all(0),
       leading: Image.asset(Assets.imagesProfileImage),
       title: Text(
         'مرحبا ..!',
@@ -22,7 +23,7 @@ class CustomHomeAppBar extends StatelessWidget {
         // 'صلح هذا',
         style: TextStyles.bold16,
       ),
-      trailing: NotificationWidget(),
+      trailing: ThemeWidget(),
     );
   }
 }

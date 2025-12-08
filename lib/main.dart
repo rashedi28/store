@@ -1,6 +1,7 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'core/cubits/theme_cubit/theme_cubit.dart';
 import 'core/services/custom_bloc_observer.dart';
 import 'core/services/get_it_service.dart';
 import 'core/services/shared_preferences_singleton.dart';
@@ -19,7 +20,11 @@ void main() async {
   );
   await Prefs.init();
   setupGetIt();
-  runApp(const Store());
+
+  runApp(BlocProvider(
+    create: (context) => ThemeCubit(),
+    child: const Store(),
+  ));
 }
 
 class Store extends StatelessWidget {
@@ -27,29 +32,38 @@ class Store extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      theme: ThemeData(
-        // brightness: Brightness.dark,
-        fontFamily: 'Cairo',
-        // scaffoldBackgroundColor: Colors.white,
-        // appBarTheme: AppBarTheme(backgroundColor: Colors.white),
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: AppColors.primaryColor,
-          brightness: Brightness.light,
-        ),
-      ),
-      localizationsDelegates: [
-        S.delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-      ],
-      supportedLocales: S.delegate.supportedLocales,
-      locale: const Locale('ar'),
-      // darkTheme: ThemeData.dark(),
-      debugShowCheckedModeBanner: false,
-      onGenerateRoute: onGenerateRoute,
-      initialRoute: SplashView.routeName,
+    return BlocBuilder<ThemeCubit, ThemeMode>(
+      builder: (context, themeMode) {
+        return MaterialApp(
+          theme: ThemeData(
+            fontFamily: 'Cairo',
+            colorScheme: ColorScheme.fromSeed(
+              seedColor: AppColors.primaryColor,
+              brightness: Brightness.light,
+            ),
+          ),
+          darkTheme: ThemeData(
+            fontFamily: 'Cairo',
+            colorScheme: ColorScheme.fromSeed(
+              seedColor: AppColors.primaryColor,
+              brightness: Brightness.dark,
+            ),
+          ),
+          themeMode: themeMode,
+          localizationsDelegates: [
+            S.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
+          supportedLocales: S.delegate.supportedLocales,
+          locale: const Locale('ar'),
+          // darkTheme: ThemeData.dark(),
+          debugShowCheckedModeBanner: false,
+          onGenerateRoute: onGenerateRoute,
+          initialRoute: SplashView.routeName,
+        );
+      },
     );
   }
 }

@@ -1,3 +1,5 @@
+import '../../features/orders/data/repos/all_orders_repo_impl.dart';
+import '../../features/orders/domain/repos/all_orders_repo.dart';
 import '../repos/orders_repo/orders_repo.dart';
 import '../repos/orders_repo/orders_repo_impl.dart';
 import '../repos/products_repo/products_repo.dart';
@@ -23,6 +25,11 @@ void setupGetIt() {
 
   getIt.registerSingleton<OrdersRepo>(
     OrdersRepoImpl(
+      getIt<DatabaseService>(),
+    ),
+  );
+  getIt.registerSingleton<AllOrdersRepo>(
+    AllOrdersRepoImpl(
       getIt<DatabaseService>(),
     ),
   );

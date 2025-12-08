@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../../../core/cubits/theme_cubit/theme_cubit.dart';
 import '../../../domain/entites/bottom_navigation_bar_etity.dart';
 import 'navigation_bar_item.dart';
 
@@ -19,7 +21,9 @@ class _CustomBottomNavigationBarState extends State<CustomBottomNavigationBar> {
       width: 375,
       height: 70,
       decoration: ShapeDecoration(
-        color: Colors.white,
+        color: context.watch<ThemeCubit>().state == ThemeMode.light
+            ? Colors.white70
+            : Colors.black38,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.only(
             topLeft: Radius.circular(30),
@@ -28,7 +32,11 @@ class _CustomBottomNavigationBarState extends State<CustomBottomNavigationBar> {
         ),
         shadows: [
           BoxShadow(
-            color: Color(0x19000000),
+            color: context.watch<ThemeCubit>().state == ThemeMode.light
+                ? Color(0x19000000)
+                : Colors.transparent,
+
+            //Color(0x19000000),
             blurRadius: 25,
             offset: Offset(0, -2),
             spreadRadius: 0,

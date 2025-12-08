@@ -8,7 +8,7 @@ import '../../../../core/errors/custom_exceptions.dart';
 import '../../../../core/services/shared_preferences_singleton.dart';
 import '../../../../core/utils/backend_endpoints.dart';
 import '../models/user_model.dart';
-import '../../../../core/errors/failures.dart';
+import '../../../../core/errors/failure.dart';
 import '../../../../core/services/firebase_auth_service.dart';
 import '../../domain/entites/user_entity.dart';
 import '../../domain/repos/auth_repo.dart';
@@ -20,7 +20,7 @@ class AuthRepoImpl extends AuthRepo {
   AuthRepoImpl(
       {required this.databaseService, required this.firebaseAuthService});
   @override
-  Future<Either<Failures, UserEntity>> createUserWithEmailAndPassword(
+  Future<Either<Failure, UserEntity>> createUserWithEmailAndPassword(
       String name, String email, String password) async {
     User? user;
     try {
@@ -42,7 +42,7 @@ class AuthRepoImpl extends AuthRepo {
   }
 
   @override
-  Future<Either<Failures, UserEntity>> signinWithEmailAndPassword(
+  Future<Either<Failure, UserEntity>> signinWithEmailAndPassword(
       String email, String password) async {
     try {
       var user = await firebaseAuthService.signinWithEmailAndPassword(
@@ -61,13 +61,13 @@ class AuthRepoImpl extends AuthRepo {
   }
 
   @override
-  Future<Either<Failures, UserEntity>> signinWithGoogle() async {
+  Future<Either<Failure, UserEntity>> signinWithGoogle() async {
     User? user;
     try {
       user = await firebaseAuthService.signinWithGoogle();
       var userEntity = UserModel.fromFirebaseUser(user);
       await saveUserData(user: userEntity);
-      var isUserExist = await databaseService.isDataExist(
+      var isUserExist = await databaseService.checkIfDataExist(
           path: BackendEndpoints.isUserExist, documentId: user.uid);
       if (isUserExist) {
         await getUserData(uId: user.uid);

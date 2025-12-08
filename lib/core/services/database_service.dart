@@ -10,5 +10,11 @@ abstract class DatabaseService {
     Map<String, dynamic>? query,
   });
 
-  Future<bool> isDataExist({required String path, required String documentId});
+  Future<bool> checkIfDataExist(
+      {required String path, required String documentId});
+
+  Stream<dynamic> streamData({
+    required String path,
+    Map<String, dynamic>? query,
+  });
 }

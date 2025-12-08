@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_svg_provider/flutter_svg_provider.dart' as svg;
+import 'package:store/core/entities/product_entity.dart';
 import '../../../../../core/utils/app_images.dart';
 import '../../../../../core/utils/app_text_styles.dart';
+import '../../../../../core/widgets/custom_network_image.dart';
 import 'featured_item_button.dart';
 
 class FeaturedItem extends StatelessWidget {
-  const FeaturedItem({super.key});
+  const FeaturedItem({super.key, required this.productEntity});
+
+  final ProductEntity productEntity;
 
   @override
   Widget build(BuildContext context) {
@@ -20,14 +23,18 @@ class FeaturedItem extends StatelessWidget {
           child: Stack(
             children: [
               Positioned(
-                  left: 0,
-                  bottom: 0,
-                  top: 0,
-                  right: itemWidth * 0.4,
-                  child: SvgPicture.asset(
-                    Assets.imagesPageViewItem2Image,
-                    fit: BoxFit.fill,
-                  )),
+                left: 0,
+                bottom: 0,
+                top: 0,
+                right: itemWidth * 0.4,
+                child: productEntity.imageUrl != null
+                    ? CustomNetworkImage(imageUrl: productEntity.imageUrl!)
+                    : Container(
+                        color: Colors.grey,
+                        width: 100,
+                        height: 100,
+                      ),
+              ),
               Container(
                 width: itemWidth * 0.5,
                 decoration: BoxDecoration(

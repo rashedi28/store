@@ -12,48 +12,50 @@ class CartViewBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      children: [
-        CustomScrollView(
-          slivers: [
-            SliverToBoxAdapter(
-              child: Column(
-                children: [
-                  SizedBox(height: kTopPadding),
-                  buildAppBar(
-                    context,
-                    title: 'السلة',
-                    showNotification: false,
-                    showBackButton: false,
-                  ),
-                  SizedBox(height: 16),
-                  const CartHeader(),
-                  SizedBox(height: 12),
-                ],
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: kHorizintalPadding),
+      child: Stack(
+        children: [
+          CustomScrollView(
+            slivers: [
+              SliverToBoxAdapter(
+                child: Column(
+                  children: [
+                    SizedBox(height: kTopPadding),
+                    buildAppBar(
+                      context,
+                      title: 'السلة',
+                      showBackButton: false,
+                    ),
+                    SizedBox(height: 16),
+                    const CartHeader(),
+                    SizedBox(height: 12),
+                  ],
+                ),
               ),
-            ),
-            SliverToBoxAdapter(
-              child: context.read<CartCubit>().cartEntity.cartItems.isEmpty
-                  ? SizedBox()
-                  : CustomDivider(),
-            ),
-            CartItemsList(
-              cartItems: context.watch<CartCubit>().cartEntity.cartItems,
-            ),
-            SliverToBoxAdapter(
-              child: context.read<CartCubit>().cartEntity.cartItems.isEmpty
-                  ? SizedBox()
-                  : CustomDivider(),
-            ),
-          ],
-        ),
-        Positioned(
-          left: 16,
-          right: 16,
-          bottom: MediaQuery.sizeOf(context).height * .07,
-          child: CustomCartButton(),
-        ),
-      ],
+              SliverToBoxAdapter(
+                child: context.read<CartCubit>().cartEntity.cartItems.isEmpty
+                    ? SizedBox()
+                    : CustomDivider(),
+              ),
+              CartItemsList(
+                cartItems: context.watch<CartCubit>().cartEntity.cartItems,
+              ),
+              SliverToBoxAdapter(
+                child: context.read<CartCubit>().cartEntity.cartItems.isEmpty
+                    ? SizedBox()
+                    : CustomDivider(),
+              ),
+            ],
+          ),
+          Positioned(
+            left: 16,
+            right: 16,
+            bottom: MediaQuery.sizeOf(context).height * .07,
+            child: CustomCartButton(),
+          ),
+        ],
+      ),
     );
   }
 }

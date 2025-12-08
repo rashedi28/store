@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+import '../../../../../core/cubits/theme_cubit/theme_cubit.dart';
 import '../../../../../core/utils/app_colors.dart';
 import '../../../../../core/utils/app_text_styles.dart';
 
@@ -15,7 +17,9 @@ class ActiveItem extends StatelessWidget {
       child: Container(
         padding: EdgeInsets.only(left: 8),
         decoration: ShapeDecoration(
-          color: Color(0xFFEEEEEE),
+          color: context.watch<ThemeCubit>().state == ThemeMode.light
+              ? Color(0xFFEEEEEE)
+              : Color(0xFF222222),
           shape:
               RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
         ),
@@ -37,7 +41,9 @@ class ActiveItem extends StatelessWidget {
             Text(
               text,
               style: TextStyles.semiBold11.copyWith(
-                color: AppColors.primaryColor,
+                color: context.watch<ThemeCubit>().state == ThemeMode.light
+                    ? Colors.black
+                    : Colors.white,
               ),
             ),
           ],

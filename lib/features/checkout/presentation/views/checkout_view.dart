@@ -42,7 +42,7 @@ class _CheckoutViewState extends State<CheckoutView> {
               getIt.get<OrdersRepo>(),
             ),
         child: Scaffold(
-          appBar: buildAppBar(context, title: 'الشحن', showNotification: false),
+          appBar: buildAppBar(context, title: 'الشحن', showTheme: false),
           body: Provider.value(
             value: orderEntity,
             child: AddOrderCubitBlocBuilder(

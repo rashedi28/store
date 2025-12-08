@@ -12,7 +12,7 @@ class CartHeader extends StatelessWidget {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(vertical: 20),
-      decoration: const BoxDecoration(color: Color(0xFFD4EBF8)),
+      decoration: const BoxDecoration(color: AppColors.lightPrimaryColor),
       child: Center(
         child: Text(
           'لديك ${context.watch<CartCubit>().cartEntity.cartItems.length} منتجات في سله التسوق',
